@@ -1,1175 +1,255 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Rajithlingam | Full-Stack Web Developer (MERN)</title>
-    <meta
-      name="description"
-      content="The professional portfolio of Rajithlingam – a Full-Stack Web Developer specializing in the MERN stack. View my projects, skills, and contact details."
-    />
-    <meta
-      name="keywords"
-      content="Rajithlingam, rajithlingam, RAJITHLINGAM, Portfolio, Full-Stack Developer, MERN Developer, Web Developer, MongoDB, Express, React, Node.js, Projects, Resume, Skills"
-    />
-    <meta name="author" content="Rajithlingam" />
-    <meta
-      property="og:title"
-      content="Rajithlingam | Full-Stack Web Developer (MERN)"
-    />
-    <meta
-      property="og:description"
-      content="Explore the work and skills of Rajithlingam – Full-Stack MERN Developer."
-    />
-    <meta
-      property="og:image"
-      content="https://avatars.githubusercontent.com/u/141789575?v=4"
-    />
-    <meta property="og:url" content="https://rajithlingam-pro.web.app/" />
-    <meta property="og:type" content="website" />
-
-    <link rel="icon" href="assets/MERN-RL.png" type="image/x-icon" />
-    <link href="./output.css" rel="stylesheet" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-
-    <!-- Swiper CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-      rel="stylesheet"
-    />
-
-    <style>
-      /* === Force full-yellow background for skills section === */
-      #skills {
-        background-color: #fcd34d !important; /* tailwind yellow-300 hex */
-        background-image: none !important;
-        position: relative;
-        z-index: 1; /* keeps section above lower content but below header (header has z-50) */
-        padding-top: 3.25rem; /* small spacing tweak */
-        padding-bottom: 3.25rem;
-      }
-
-      /* === Ensure swiper container sits visually on the yellow background === */
-      .skills-swiper {
-        background: transparent !important;
-        box-shadow: none !important;
-        padding: 1.25rem 0; /* breathing room above/below icons */
-        z-index: 2;
-      }
-
-      /* make wrapper fully transparent and remove any padding that creates white box effect */
-      .skills-swiper .swiper-wrapper {
-        background: transparent !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-      }
-
-      /* slides: fully transparent, no border/shadow */
-      .skills-swiper .swiper-slide {
-        background: transparent !important;
-        box-shadow: none !important;
-        border: 0 !important;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      /* image: remove background, small drop shadow, crisp size */
-      .skills-swiper .swiper-slide img {
-        background: transparent !important;
-        width: 110px;
-        height: 110px;
-        object-fit: contain;
-        filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.12));
-        transition:
-          transform 0.22s ease,
-          filter 0.22s ease;
-      }
-      .skills-swiper .swiper-slide img:hover {
-        transform: translateY(-6px) scale(1.05);
-        filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.16));
-      }
-
-      /* nav buttons: remove semi-transparent white and make them solid (so no 'floating' white pill) */
-      .skills-prev,
-      .skills-next {
-        background-color: #06b6d4 !important; /* cyan-ish, contrast on yellow; pick any */
-        color: #fff !important;
-        border: 0 !important;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-        opacity: 1 !important;
-      }
-      .skills-prev:hover,
-      .skills-next:hover {
-        background-color: #0891b2 !important;
-      }
-
-      /* pagination bullets: small subtle green dots on yellow */
-      .skills-swiper .swiper-pagination-bullet {
-        background: rgba(34, 197, 94, 0.35) !important;
-        width: 8px;
-        height: 8px;
-        opacity: 1 !important;
-      }
-      .skills-swiper .swiper-pagination-bullet-active {
-        background: #16a34a !important;
-      }
-
-      /* if any other component accidentally applies rounded white cards, make sure skills area overrides them */
-      #skills .rounded-lg,
-      #skills .bg-white,
-      #skills .shadow-lg {
-        background: transparent !important;
-        box-shadow: none !important;
-      }
-
-      /* fix stacking so the icons are visible on the yellow and not clipped by sibling cards */
-      #skills,
-      #skills .skills-swiper,
-      #skills .swiper-wrapper,
-      #skills .swiper-slide {
-        z-index: 2;
-        position: relative;
-      }
-
-      /* small responsive size tweak */
-      @media (max-width: 640px) {
-        .skills-swiper .swiper-slide img {
-          width: 80px;
-          height: 80px;
-        }
-      }
-    </style>
-  </head>
-
-  <body class="bg-yellow-300 dark:bg-blue-950 transition-colors duration-500">
-    <!-- header -->
-    <header
-      class="group w-[97%] sticky top-0 z-50 mx-auto flex flex-wrap justify-between items-center px-8 py-2 mt-3 shadow-xl rounded-lg bg-sky-300 hover:bg-pink-600 dark:bg-violet-900 dark:text-yellow-200 dark:hover:bg-black transition-all duration-300"
-    >
-      <a
-        href="#home"
-        class="text-5xl font-bold text-green-600 group-hover:text-yellow-300 dark:text-sky-300 dark:group-hover:text-pink-600 hover:scale-105 transition-transform duration-300"
-        >RL</a
-      >
-
-      <button
-        id="menu-toggle"
-        class="md:hidden text-4xl text-green-700 hover:text-yellow-400 focus:outline-none dark:text-yellow-200 dark:hover:text-yellow-400"
-        aria-label="Toggle navigation menu"
-      >
-        ☰
-      </button>
-
-      <nav
-        id="nav-menu"
-        class="w-full md:w-auto md:flex hidden flex-col md:flex-row md:items-center space-y-4 md:space-y-0 md:space-x-4 mt-4 md:mt-0"
-      >
-        <ul
-          class="flex flex-col md:flex-row md:space-x-3 space-y-3 md:space-y-0"
-        >
-          <li>
-            <a
-              href="#home"
-              class="block p-3 rounded-lg text-sky-300 bg-pink-600 hover:text-pink-600 hover:bg-sky-300 dark:bg-black dark:hover:bg-blue-950 dark:hover:text-sky-300 transition-all duration-300"
-              >Home</a
-            >
-          </li>
-          <li>
-            <a
-              href="#about"
-              class="block p-3 rounded-lg text-sky-300 bg-pink-600 hover:text-pink-600 hover:bg-sky-300 dark:bg-black dark:hover:bg-blue-950 dark:hover:text-sky-300 transition-all duration-300"
-              >About</a
-            >
-          </li>
-          <li>
-            <a
-              href="#skills"
-              class="block p-3 rounded-lg text-sky-300 bg-pink-600 hover:text-pink-600 hover:bg-sky-300 dark:bg-black dark:hover:bg-blue-950 dark:hover:text-sky-300 transition-all duration-300"
-              >Skills</a
-            >
-          </li>
-          <li>
-            <a
-              href="#services"
-              class="block p-3 rounded-lg text-sky-300 bg-pink-600 hover:text-pink-600 hover:bg-sky-300 dark:bg-black dark:hover:bg-blue-950 dark:hover:text-sky-300 transition-all duration-300"
-              >Services</a
-            >
-          </li>
-          <li>
-            <a
-              href="#certifications"
-              class="block p-3 rounded-lg text-sky-300 bg-pink-600 hover:text-pink-600 hover:bg-sky-300 dark:bg-black dark:hover:bg-blue-950 dark:hover:text-sky-300 transition-all duration-300"
-              >Certifications</a
-            >
-          </li>
-          <li>
-            <a
-              href="#projects"
-              class="block p-3 rounded-lg text-sky-300 bg-pink-600 hover:text-pink-600 hover:bg-sky-300 dark:bg-black dark:hover:bg-blue-950 dark:hover:text-sky-300 transition-all duration-300"
-              >Projects</a
-            >
-          </li>
-          <li>
-            <a
-              href="#footer"
-              class="block p-3 rounded-lg text-sky-300 bg-pink-600 hover:text-pink-600 hover:bg-sky-300 dark:bg-black dark:hover:bg-blue-950 dark:hover:text-sky-300 transition-all duration-300"
-              >Contact</a
-            >
-          </li>
-        </ul>
-
-        <button
-          id="theme-toggle"
-          class="ml-4 p-3 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none transition-colors duration-300"
-          aria-label="Toggle day/night mode"
-        >
-          <i class="fas fa-moon hidden dark:block"></i>
-          <i class="fas fa-sun dark:hidden"></i>
-        </button>
-      </nav>
-    </header>
-
-    <!-- home -->
-    <section
-      id="home"
-      class="scroll-mt-20 sticky top-0 min-h-screen flex flex-col md:flex-row items-center justify-center gap-8 px-4 py-12 text-center md:text-left bg-yellow-300 dark:bg-blue-950 transition-colors duration-500"
-    >
-      <div
-        class="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden shadow-lg animate-fade-in-up"
-      >
-        <img
-          src="assets/rl.jpg"
-          alt="Rajithlingam"
-          class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-500 ease-in-out"
-        />
-      </div>
-
-      <div class="max-w-2xl">
-        <h1
-          class="text-3xl font-bold mb-4 text-green-600 dark:text-sky-300 animate-slide-in-left"
-        >
-          Hi, I'm RAJITHLINGAM ANBUMANI.
-        </h1>
-        <p
-          class="text-lg text-blue-800 dark:text-blue-200 mb-4 font-mono animate-slide-in-right"
-        >
-          Full-Stack Web Developer (MERN) | Specialist in React.js
-        </p>
-
-        <div class="flex justify-center md:justify-start gap-4 mb-6">
-          <a
-            href="https://github.com/rajithlingam"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-sky-300 transition-transform hover:scale-110"
-            ><i class="fab fa-github text-3xl"></i
-          ></a>
-          <a
-            href="https://linkedin.com/in/rajithlingam"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-sky-300 transition-transform hover:scale-110"
-            ><i class="fab fa-linkedin text-3xl"></i
-          ></a>
-          <a
-            href="mailto:vrajithlingam@gmail.com"
-            aria-label="Email"
-            class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-sky-300 transition-transform hover:scale-110"
-            ><i class="fas fa-envelope-at text-3xl"></i
-          ></a>
-          <a
-            href="tel:+919025609150"
-            aria-label="Phone"
-            class="text-gray-700 dark:text-gray-300 hover:text-green-600 dark:hover:text-sky-300 transition-transform hover:scale-110"
-            ><i class="fas fa-phone-alt text-3xl"></i
-          ></a>
-        </div>
-
-        <div
-          class="inline-block px-6 py-3 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all duration-300 transform hover:scale-105"
-        >
-          <a
-            href="assets/pdfs/RAJITHLINGAM_FrontEnd-(ReactJs)_CV.pdf"
-            download
-            >Download</a
-          >
-          <a href="assets/pdfs/FE.rajithlingam_CV.pdf" download> Resume</a>
-        </div>
-        <a
-          href="#about"
-          class="inline-block px-6 py-3 ml-4 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition-all duration-300 transform hover:scale-105"
-          >Read More</a
-        >
-      </div>
-    </section>
-
-    <!-- about -->
-    <section
-      id="about"
-      class="scroll-mt-20 sticky top-0 min-h-screen flex flex-col md:flex-row items-center justify-center gap-10 px-4 py-12 bg-white dark:bg-gray-900 text-center md:text-left transition-colors duration-500"
-    >
-      <div class="max-w-2xl">
-        <h2
-          class="text-3xl md:text-5xl font-bold mb-4 text-green-700 dark:text-sky-300 tracking-wide"
-        >
-          About Me
-        </h2>
-        <p
-          class="text-base md:text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed"
-        >
-          I am Rajithlingam, a dedicated
-          <strong>Full-Stack MERN Developer</strong> with a passion for crafting
-          responsive and user-friendly web applications. My experience includes
-          building dynamic interfaces with
-          <strong
-            >React.js, Redux Toolkit, Tailwind CSS, Firebase, and Jest.</strong
-          >
-          I enjoy solving complex problems with clean, efficient code.
-        </p>
-      </div>
-      <div>
-        <img
-          src="assets/RL-MERN.png"
-          alt="Rajithlingam"
-          class="w-48 md:w-64 rounded-lg shadow-lg hover:scale-105 transition-transform duration-500"
-        />
-      </div>
-    </section>
-
-    <!-- SKILLS  -->
-    <section
-      id="skills"
-      class="scroll-mt-20 sticky top-0 min-h-screen flex flex-col items-center justify-center px-4 py-12 bg-yellow-300 dark:bg-blue-950 text-center transition-colors duration-500"
-      style="background-color: rgb(253 224 71) !important"
-    >
-      <h2
-        class="text-3xl md:text-5xl font-bold mb-10 text-green-700 dark:text-sky-300 tracking-wide"
-      >
-        Skills
-      </h2>
-
-      <div class="w-full max-w-6xl mx-auto px-4 relative">
-        <!-- SWIPER -->
-        <div class="swiper skills-swiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/HTML.png"
-                alt="HTML"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/css.png"
-                alt="CSS"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/tailwindCss.png"
-                alt="Tailwind"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/js.png"
-                alt="JavaScript"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/reactJs.png"
-                alt="React"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/jest.png"
-                alt="Jest"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/nodeJs.png"
-                alt="NodeJS"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/expressJs.png"
-                alt="ExpressJS"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/mongoDB.png"
-                alt="MongoDB"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/DSA.png"
-                alt="DSA"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-
-            <div class="swiper-slide flex items-center justify-center">
-              <img
-                src="assets/tech_Img/gitHub.png"
-                alt="GitHub"
-                class="w-24 h-24 object-contain"
-              />
-            </div>
-          </div>
-
-          <!-- NAV BUTTONS -->
-          <button
-            class="skills-prev absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 swiper-button-prev p-2 md:p-3 flex items-center justify-center border border-indigo-600 w-10 md:w-12 h-10 md:h-12 rounded-full bg-white/90 hover:bg-indigo-600 transition-colors"
-            aria-label="Previous"
-          >
-            ‹
-          </button>
-
-          <button
-            class="skills-next absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 swiper-button-next p-2 md:p-3 flex items-center justify-center border border-indigo-600 w-10 md:w-12 h-10 md:h-12 rounded-full bg-white/90 hover:bg-indigo-600 transition-colors"
-            aria-label="Next"
-          >
-            ›
-          </button>
-
-          <div class="swiper-pagination mt-8"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES (Swiper) -->
-    <section
-      id="services"
-      class="scroll-mt-20 sticky top-0 min-h-screen flex flex-col items-center justify-center px-4 py-12 bg-white dark:bg-gray-900 text-center transition-colors duration-500"
-    >
-      <h2
-        class="text-3xl md:text-5xl font-bold mb-10 text-green-700 dark:text-sky-300 tracking-wide"
-      >
-        My Services
-      </h2>
-
-      <div class="w-full max-w-6xl mx-auto px-4 relative">
-        <div class="swiper multiple-slide-carousel services-swiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide service-slide">
-              <div
-                class="bg-yellow-100 dark:bg-blue-800 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <i
-                  class="fas fa-laptop-code text-5xl text-blue-600 dark:text-blue-300 mb-4"
-                ></i>
-                <h3
-                  class="text-xs font-semibold mb-2 text-gray-800 dark:text-gray-100"
-                >
-                  Web Development
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 text-center">
-                  Building responsive and dynamic web applications using modern
-                  MERN stack technologies.
-                </p>
-              </div>
-            </div>
-            <div class="swiper-slide service-slide">
-              <div
-                class="bg-yellow-100 dark:bg-blue-800 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <i
-                  class="fas fa-mobile-alt text-5xl text-blue-600 dark:text-blue-300 mb-4"
-                ></i>
-                <h3
-                  class="text-xs font-semibold mb-2 text-gray-800 dark:text-gray-100"
-                >
-                  Responsive Design
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 text-center">
-                  Ensuring your website looks great and functions perfectly on
-                  any device, from desktop to mobile.
-                </p>
-              </div>
-            </div>
-            <div class="swiper-slide service-slide">
-              <div
-                class="bg-yellow-100 dark:bg-blue-800 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <i
-                  class="fas fa-database text-5xl text-blue-600 dark:text-blue-300 mb-4"
-                ></i>
-                <h3
-                  class="text-xs font-semibold mb-2 text-gray-800 dark:text-gray-100"
-                >
-                  API Development
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 text-center">
-                  Designing and implementing robust RESTful APIs with Node.js
-                  and Express.js.
-                </p>
-              </div>
-            </div>
-            <div class="swiper-slide service-slide">
-              <div
-                class="bg-yellow-100 dark:bg-blue-800 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <i
-                  class="fas fa-headset text-5xl text-blue-600 dark:text-blue-300 mb-4"
-                ></i>
-                <h3
-                  class="text-xs font-semibold mb-2 text-gray-800 dark:text-gray-100"
-                >
-                  Consulting & Support
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 text-center">
-                  Providing expert advice and ongoing support for your web
-                  development needs.
-                </p>
-              </div>
-            </div>
-            <div class="swiper-slide service-slide">
-              <div
-                class="bg-yellow-100 dark:bg-blue-800 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <i
-                  class="fas fa-cogs text-5xl text-blue-600 dark:text-blue-300 mb-4"
-                ></i>
-                <h3
-                  class="text-xs font-semibold mb-2 text-gray-800 dark:text-gray-100"
-                >
-                  Performance Optimization
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 text-center">
-                  Optimizing web applications for speed and efficiency to
-                  enhance user experience.
-                </p>
-              </div>
-            </div>
-            <div class="swiper-slide service-slide">
-              <div
-                class="bg-yellow-100 dark:bg-blue-800 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <i
-                  class="fas fa-cloud text-5xl text-blue-600 dark:text-blue-300 mb-4"
-                ></i>
-                <h3
-                  class="text-xs font-semibold mb-2 text-gray-800 dark:text-gray-100"
-                >
-                  Cloud Deployment
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 text-center">
-                  Deploying and managing web applications on cloud platforms
-                  like Firebase.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="swiper-nav-wrap">
-            <button
-              class="swiper-button-prev group !p-2 flex justify-center items-center border border-indigo-600 !w-12 !h-12 rounded-full hover:bg-indigo-600 transition-all"
-            >
-              <svg
-                class="h-5 w-5 text-indigo-600 group-hover:text-white"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 16 16"
-                fill="none"
-              >
-                <path
-                  d="M10.0002 11.9999L6 7.99971L10.0025 3.99719"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-            <button
-              class="swiper-button-next group !p-2 flex justify-center items-center border border-indigo-600 !w-12 !h-12 rounded-full hover:bg-indigo-600 transition-all"
-            >
-              <svg
-                class="h-5 w-5 text-indigo-600 group-hover:text-white"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 16 16"
-                fill="none"
-              >
-                <path
-                  d="M5.99984 4.00012L10 8.00029L5.99748 12.0028"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Certifications (Swiper) -->
-    <section
-      id="certifications"
-      class="scroll-mt-20 sticky top-0 min-h-screen flex flex-col items-center justify-center px-4 py-12 bg-yellow-300 dark:bg-blue-950 text-center transition-colors duration-500"
-    >
-      <h2
-        class="text-3xl md:text-5xl font-bold mb-10 text-green-700 dark:text-sky-300 tracking-wide"
-      >
-        Certifications
-      </h2>
-
-      <div class="w-full max-w-5xl mx-auto px-4 relative">
-        <div class="swiper multiple-slide-carousel certs-swiper">
-          <div class="swiper-wrapper">
-            <!-- Namaste React -->
-            <div class="swiper-slide cert-slide">
-              <div
-                class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <img
-                  src="assets/namaste_react.png"
-                  alt="Namaste React Certificate"
-                  class="w-full mb-4 rounded-md shadow"
-                />
-                <h3
-                  class="text-xs font-semibold mb-2 text-green-800 dark:text-green-400"
-                >
-                  Namaste React
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 mb-4">
-                  Issued by NamasteDev.com
-                </p>
-                <a
-                  href="https://namastedev.com/rajithlingamedu/certificates/namaste-react"
-                  target="_blank"
-                  class="inline-block px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                  >View Certificate</a
-                >
-              </div>
-            </div>
-
-            <!-- NSDC React -->
-            <div class="swiper-slide cert-slide">
-              <div
-                class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <img
-                  src="assets/NSDC_REACT.png"
-                  alt="Internshala React Certificate"
-                  class="w-full mb-4 rounded-md shadow"
-                />
-                <h3
-                  class="text-xs font-semibold mb-2 text-green-800 dark:text-green-400"
-                >
-                  NSDC React Course
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 mb-4">
-                  Issued by Internshala Trainings • April 2025
-                </p>
-                <a
-                  href="https://trainings.internshala.com/s/v/3642249/47126893"
-                  target="_blank"
-                  class="inline-block px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                  >View Certificate</a
-                >
-              </div>
-            </div>
-
-            <!-- NSDC Full-Stack -->
-            <div class="swiper-slide cert-slide">
-              <div
-                class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <img
-                  src="assets/NSDC_PCG-FSD.png"
-                  alt="Internshala FSD Certificate"
-                  class="w-full mb-4 rounded-md shadow"
-                />
-                <h3
-                  class="text-xs font-semibold mb-2 text-green-800 dark:text-green-400"
-                >
-                  NSDC Full-Stack Web Development (MERN)
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 mb-4">
-                  Issued by Internshala Trainings • September 2025
-                </p>
-                <a
-                  href="https://trainings.internshala.com/s/v/3642249/47126893"
-                  target="_blank"
-                  class="inline-block px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                  >View Certificate</a
-                >
-              </div>
-            </div>
-
-            <!-- Internshala React Training -->
-            <div class="swiper-slide cert-slide">
-              <div
-                class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <img
-                  src="assets/internshala_react.png"
-                  alt="React Training Certificate"
-                  class="w-full mb-4 rounded-md shadow"
-                />
-                <h3
-                  class="text-xs font-semibold mb-2 text-green-800 dark:text-green-400"
-                >
-                  React Training
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 mb-4">
-                  Internshala • April 2025
-                </p>
-                <a
-                  href="https://trainings.internshala.com/s/v/3641073/a6818b59"
-                  target="_blank"
-                  class="inline-block px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                  >View Certificate</a
-                >
-              </div>
-            </div>
-
-            <!-- PCG Full-Stack -->
-            <div class="swiper-slide cert-slide">
-              <div
-                class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6 flex flex-col items-center justify-center"
-              >
-                <img
-                  src="assets/PCG-FSD.png"
-                  alt="PCG-FSD"
-                  class="w-full mb-4 rounded-md shadow"
-                />
-                <h3
-                  class="text-xs font-semibold mb-2 text-green-800 dark:text-green-400"
-                >
-                  Full-Stack Web Development (MERN)
-                </h3>
-                <p class="text-gray-700 dark:text-gray-300 mb-4">
-                  Issued by Internshala Trainings • September 2025
-                </p>
-                <a
-                  href="https://trainings.internshala.com/s/v/3807202/abb8c363"
-                  target="_blank"
-                  class="inline-block px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                  >View Certificate</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="swiper-nav-wrap">
-            <button
-              class="swiper-button-prev group !p-2 flex justify-center items-center border border-indigo-600 !w-12 !h-12 rounded-full hover:bg-indigo-600 transition-all"
-            >
-              ‹
-            </button>
-            <button
-              class="swiper-button-next group !p-2 flex justify-center items-center border border-indigo-600 !w-12 !h-12 rounded-full hover:bg-indigo-600 transition-all"
-            >
-              ›
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- projects -->
-    <section
-      id="projects"
-      class="scroll-mt-20 sticky top-0 min-h-screen flex flex-col items-center justify-center px-4 py-12 bg-white dark:bg-gray-900 text-center transition-colors duration-500"
-    >
-      <h2
-        class="text-3xl md:text-5xl font-bold mb-10 text-green-700 dark:text-sky-300 tracking-wide"
-      >
-        My Projects
-      </h2>
-
-      <div class="w-full max-w-6xl mx-auto px-4 relative">
-        <div class="swiper multiple-slide-carousel projects-swiper">
-          <div class="swiper-wrapper">
-            <!-- ShoppyGlobe -->
-            <div class="swiper-slide project-slide">
-              <div
-                class="bg-yellow-300 dark:bg-blue-950 rounded-lg shadow-lg p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <h3
-                    class="text-xs font-semibold mb-2 text-blue-800 dark:text-blue-400"
-                  >
-                    ShoppyGlobe
-                  </h3>
-                  <p class="text-gray-700 dark:text-gray-300 mb-4">
-                    Complete e-commerce web app built with React, Redux, and
-                    Firebase.
-                  </p>
-                </div>
-                <div class="flex gap-3">
-                  <a
-                    href="https://shoppyglobe-rl.web.app"
-                    target="_blank"
-                    class="px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                    >Live Link</a
-                  >
-                  <a
-                    href="https://github.com/rajithlingam/InternShala/tree/main/projectS/REACT.JS/shoppyglobe"
-                    target="_blank"
-                    class="px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition-all"
-                    >Git Repo</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- FoodMall -->
-            <div class="swiper-slide project-slide">
-              <div
-                class="bg-yellow-300 dark:bg-blue-950 rounded-lg shadow-lg p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <h3
-                    class="text-xs font-semibold mb-2 text-blue-800 dark:text-blue-400"
-                  >
-                    FoodMall
-                  </h3>
-                  <p class="text-gray-700 dark:text-gray-300 mb-4">
-                    Food ordering app with cart & payment flow.
-                  </p>
-                </div>
-                <a
-                  href="https://github.com/rajithlingam/ReactJS/tree/main/namasteReactjs/foodMall"
-                  target="_blank"
-                  class="px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition-all"
-                  >Git Repo</a
-                >
-              </div>
-            </div>
-
-            <!-- Online Library -->
-            <div class="swiper-slide project-slide">
-              <div
-                class="bg-yellow-300 dark:bg-blue-950 rounded-lg shadow-lg p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <h3
-                    class="text-xs font-semibold mb-2 text-blue-800 dark:text-blue-400"
-                  >
-                    Online Library
-                  </h3>
-                  <p class="text-gray-700 dark:text-gray-300 mb-4">
-                    Book management + authentication using React & Firebase.
-                  </p>
-                </div>
-                <div class="flex gap-3">
-                  <a
-                    href="https://online-library-rl.web.app"
-                    target="_blank"
-                    class="px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                    >Live Link</a
-                  >
-                  <a
-                    href="https://github.com/rajithlingam/InternShala/tree/main/projectS/REACT.JS/online-library"
-                    target="_blank"
-                    class="px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition-all"
-                    >Git Repo</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Weather Forecast -->
-            <div class="swiper-slide project-slide">
-              <div
-                class="bg-yellow-300 dark:bg-blue-950 rounded-lg shadow-lg p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <h3
-                    class="text-xs font-semibold mb-2 text-blue-800 dark:text-blue-400"
-                  >
-                    Weather Forecast App
-                  </h3>
-                  <p class="text-gray-700 dark:text-gray-300 mb-4">
-                    Weather API implementation using pure JavaScript.
-                  </p>
-                </div>
-                <div class="flex gap-3">
-                  <a
-                    href="https://rajithlingam.github.io/InternShala/projectS/JAVASCRIPT/weather-forecast-app/index.html"
-                    target="_blank"
-                    class="px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                    >Live Link</a
-                  >
-                  <a
-                    href="https://github.com/rajithlingam/InternShala/tree/main/projectS/JAVASCRIPT/weather-forecast-app"
-                    target="_blank"
-                    class="px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition-all"
-                    >Git Repo</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Student Registration -->
-            <div class="swiper-slide project-slide">
-              <div
-                class="bg-yellow-300 dark:bg-blue-950 rounded-lg shadow-lg p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <h3
-                    class="text-xs font-semibold mb-2 text-blue-800 dark:text-blue-400"
-                  >
-                    Student Registration System
-                  </h3>
-                  <p class="text-gray-700 dark:text-gray-300 mb-4">
-                    Complete form system using JavaScript & DOM.
-                  </p>
-                </div>
-                <div class="flex gap-3">
-                  <a
-                    href="https://rajithlingam.github.io/InternShala/projectS/JAVASCRIPT/Student-Registration-System/index.html"
-                    target="_blank"
-                    class="px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                    >Live Link</a
-                  >
-                  <a
-                    href="https://github.com/rajithlingam/InternShala/tree/main/projectS/JAVASCRIPT/Student-Registration-System"
-                    target="_blank"
-                    class="px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition-all"
-                    >Git Repo</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- DOM ToDo -->
-            <div class="swiper-slide project-slide">
-              <div
-                class="bg-yellow-300 dark:bg-blue-950 rounded-lg shadow-lg p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <h3
-                    class="text-xs font-semibold mb-2 text-blue-800 dark:text-blue-400"
-                  >
-                    DOM ToDo List
-                  </h3>
-                  <p class="text-gray-700 dark:text-gray-300 mb-4">
-                    JavaScript DOM manipulation project.
-                  </p>
-                </div>
-                <div class="flex gap-3">
-                  <a
-                    href="https://rajithlingam.github.io/InternShala/projectS/JAVASCRIPT/DOM_ToDo-LisT/index.html"
-                    target="_blank"
-                    class="px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                    >Live Link</a
-                  >
-                  <a
-                    href="https://github.com/rajithlingam/InternShala/tree/main/projectS/JAVASCRIPT/DOM_ToDo-LisT"
-                    target="_blank"
-                    class="px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition-all"
-                    >Git Repo</a
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- NetflixGPT -->
-            <div class="swiper-slide project-slide">
-              <div
-                class="bg-yellow-300 dark:bg-blue-950 rounded-lg shadow-lg p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <h3
-                    class="text-xs font-semibold mb-2 text-blue-800 dark:text-blue-400"
-                  >
-                    NetflixGPT Clone
-                  </h3>
-                  <p class="text-gray-700 dark:text-gray-300 mb-4">
-                    AI-based movie recommender using TMDB & OpenAI.
-                  </p>
-                </div>
-                <a
-                  href="https://rajithlingamnetflixgpt.web.app"
-                  target="_blank"
-                  class="px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all"
-                  >Live Link</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="swiper-nav-wrap">
-            <button
-              class="swiper-button-prev group !p-2 flex justify-center items-center border border-indigo-600 !w-12 !h-12 rounded-full hover:bg-indigo-600 transition-all"
-            >
-              ‹
-            </button>
-            <button
-              class="swiper-button-next group !p-2 flex justify-center items-center border border-indigo-600 !w-12 !h-12 rounded-full hover:bg-indigo-600 transition-all"
-            >
-              ›
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- footer -->
-    <footer
-      id="footer"
-      class="w-full sticky top-0 px-4 py-8 bg-yellow-500 dark:bg-gray-900 text-center transition-colors duration-500"
-    >
-      <div class="flex flex-col md:flex-row justify-center gap-4 mb-4">
-        <a
-          href="tel:+919025609150"
-          class="inline-block px-6 py-3 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all duration-300 transform hover:scale-105"
-          >Call Me</a
-        >
-        <a
-          href="mailto:work.rajithlingam@gmail.com"
-          class="inline-block px-6 py-3 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all duration-300 transform hover:scale-105"
-          >Email Me</a
-        >
-      </div>
-      <p class="text-gray-700 dark:text-gray-300 text-sm">
-        © 2025 Rajithlingam. All rights reserved.
-      </p>
-    </footer>
-
-    <!-- core scripts (menu, theme) -->
-    <script>
-      const menuToggle = document.getElementById("menu-toggle");
-      const navMenu = document.getElementById("nav-menu");
-      const themeToggle = document.getElementById("theme-toggle");
-      const htmlElement = document.documentElement;
-
-      menuToggle.addEventListener("click", () => {
-        navMenu.classList.toggle("hidden");
-      });
-
-      document.querySelectorAll("#nav-menu a").forEach((item) => {
-        item.addEventListener("click", () => {
-          if (
-            !navMenu.classList.contains("hidden") &&
-            window.innerWidth < 768
-          ) {
-            navMenu.classList.add("hidden");
-          }
-        });
-      });
-
-      themeToggle.addEventListener("click", () => {
-        if (htmlElement.classList.contains("dark")) {
-          htmlElement.classList.remove("dark");
-          localStorage.setItem("theme", "light");
-        } else {
-          htmlElement.classList.add("dark");
-          localStorage.setItem("theme", "dark");
-        }
-      });
-
-      if (
-        localStorage.getItem("theme") === "dark" ||
-        (!("theme" in localStorage) &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches)
-      ) {
-        htmlElement.classList.add("dark");
-      } else {
-        htmlElement.classList.remove("dark");
-      }
-    </script>
-
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        if (typeof Swiper === "undefined") return;
-
-        /* ----------------- SKILLS Swiper (explicit config) -----------------
-           Use slidesPerView: 'auto' + centeredSlides for the floating, centered desktop look.
-           This Swiper ONLY targets .skills-swiper so the other inits won't affect it.
-        */
-        new Swiper(".skills-swiper", {
-          loop: true,
-          slidesPerView: 6,
-          spaceBetween: 16,
-          navigation: {
-            nextEl: ".skills-next",
-            prevEl: ".skills-prev",
-          },
-          pagination: {
-            el: ".skills-swiper .swiper-pagination",
-            clickable: true,
-          },
-          breakpoints: {
-            1400: { slidesPerView: 6 },
-            1024: { slidesPerView: 5 },
-            768: { slidesPerView: 4 },
-            480: { slidesPerView: 3 },
-            320: { slidesPerView: 2 },
-          },
-        });
-
-        /* ----------------- Projects & Services & Certs Swipers -----------------
-           Initialize each "multiple-slide-carousel" separately so each gets correct nav elements.
-        */
-        document
-          .querySelectorAll(".multiple-slide-carousel")
-          .forEach(function (el) {
-            // find nav buttons inside the same container (swiper-nav-wrap)
-            const prev = el.querySelector(
-              ".swiper-nav-wrap .swiper-button-prev"
-            );
-            const next = el.querySelector(
-              ".swiper-nav-wrap .swiper-button-next"
-            );
-
-            new Swiper(el, {
-              loop: true,
-              slidesPerView: 1,
-              spaceBetween: 16,
-              navigation: {
-                nextEl: next,
-                prevEl: prev,
-              },
-              breakpoints: {
-                990: { slidesPerView: 1, spaceBetween: 12 },
-                1028: { slidesPerView: 2, spaceBetween: 20 },
-                1400: { slidesPerView: 3, spaceBetween: 30 },
-              },
-              a11y: true,
-              keyboard: { enabled: true },
-              grabCursor: true,
-            });
-          });
-      });
-    </script>
-  </body>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7faff">
+<title>Rajithlingam Anbumani | Digital Marketing for Small Businesses</title>
+<meta name="description" content="Digital marketing for small businesses in Salem and beyond. Work with Rajithlingam on Meta and Google ads, AI video, websites, SEO and automated follow-ups.">
+<meta property="og:title" content="Turn clicks into customers | Rajithlingam Anbumani">
+<meta property="og:description" content="Explore campaign concepts and digital marketing services for your small business, from the first video ad to the follow-up email.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/rl.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;family=Newsreader:ital,opsz,wght@0,48,450;0,48,500;0,48,550;1,48,450;1,48,500&amp;display=swap">
+<link href="style.css" rel="stylesheet">
+<script>
+(() => {
+  let choice;
+  try { choice = localStorage.getItem('rl-theme'); } catch {}
+  document.documentElement.dataset.theme = ['light','dark'].includes(choice)
+    ? choice : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+})();
+</script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="header">
+ <div class="shell navbar">
+   <a class="logo" href="#home" aria-label="Rajithlingam Anbumani, home"><span>RL</span><b>.</b></a>
+   <nav aria-label="Main" id="nav">
+     <a href="#home" aria-current="location">Home</a>
+     <a href="#campaigns">Campaigns</a>
+     <a href="#services">Services</a>
+     <a href="#process">Process</a>
+     <a href="#contact">Contact</a>
+   </nav>
+   <div class="tools">
+    <button class="theme icon-button" type="button" aria-label="Switch to dark mode"><svg aria-hidden="true" class="icon icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg aria-hidden="true" class="icon icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    <button class="button outline quote" type="button" data-enquire="Project quote">Get a quote</button>
+    <button class="menu icon-button" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg aria-hidden="true" class="icon icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg aria-hidden="true" class="icon icon-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+   </div>
+ </div>
+</header>
+<main id="main">
+<section class="hero" id="home" aria-labelledby="identity">
+ <div class="shell hero-inner">
+  <div class="intro">
+   <p class="eyebrow">Digital marketing for small businesses</p>
+   <h1 id="identity">Turn clicks into <em>customers.</em></h1>
+   <p class="lead">I’m Rajithlingam Anbumani. I create AI video ads, run Meta and Google campaigns, and build websites that make it easy to book, buy or get in touch.</p>
+   <div class="actions">
+    <button type="button" class="button primary" data-enquire=""><svg aria-hidden="true" class="icon icon-messagecircle" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Let’s talk</button>
+    <a href="#campaigns" class="button outline">See campaigns</a>
+   </div>
+   <div class="connect">
+    <span><svg aria-hidden="true" class="icon icon-mappin" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Salem, Tamil Nadu</span>
+    <span><svg aria-hidden="true" class="icon icon-languages" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg> Tamil &amp; English</span>
+   </div>
+  </div>
+  <div class="portrait" role="img" aria-label="Illustrated portrait of Rajithlingam Anbumani">
+   <img class="photo-light" src="assets/rajithlingam-light.webp" alt="" width="1254" height="1254" fetchpriority="high">
+   <img class="photo-dark" src="assets/rajithlingam.webp" alt="" width="1254" height="1254" fetchpriority="high">
+   <span class="orbit" aria-hidden="true"></span>
+  </div>
+ </div>
+</section>
+<div class="service-strip">
+ <div class="shell shortcuts" role="group" aria-label="Popular services">
+  <a href="#ads" data-service><svg aria-hidden="true" class="icon icon-megaphone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg><span><b>Paid advertising</b><small>Meta &amp; Google Ads</small></span></a>
+  <a href="#video" data-service><svg aria-hidden="true" class="icon icon-clapperboard" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></svg><span><b>AI video ads</b><small>Reels &amp; Shorts</small></span></a>
+  <a href="#web" data-service><svg aria-hidden="true" class="icon icon-panelstopleft" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span><b>Websites</b><small>React &amp; WordPress</small></span></a>
+  <a href="#automation" data-service><svg aria-hidden="true" class="icon icon-messagessquare" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg><span><b>Automation</b><small>Chatbots &amp; email</small></span></a>
+ </div>
+</div>
+<section id="campaigns" class="section" aria-labelledby="campaign-title">
+ <div class="shell">
+  <div class="campaign-intro">
+   <div>
+    <p class="eyebrow">Sample campaigns</p>
+    <h2 id="campaign-title">Behind the <em>ad.</em></h2>
+   </div>
+   <p>Explore three concepts for small businesses. Each shows the ad, what happens after the click and how I’d measure performance.</p>
+  </div>
+  <div class="examples"><article class="example">
+  <div class="creative"><span class="photo coffee" role="img" aria-label="Brass tumbler of frothy South Indian coffee beside a bag of beans."></span><span class="adline">Never miss your<br>morning filter coffee.</span></div>
+  <div class="caption"><p>Instagram Reels · WhatsApp</p><h3>Filter coffee subscriptions</h3></div>
+  <button class="case-trigger text-link" type="button" data-concept="brief-coffee" aria-controls="brief-coffee" aria-haspopup="dialog" aria-label="View concept for filter coffee subscriptions">View concept</button>
+ </article>
+<article class="example">
+  <div class="creative"><span class="photo interiors" role="img" aria-label="Sunlit living room with a cream sofa, wood furniture and a leafy tree."></span><span class="adline">Make room for<br>slow Sundays.</span></div>
+  <div class="caption"><p>Google Search · Landing page</p><h3>Interior design consultations</h3></div>
+  <button class="case-trigger text-link" type="button" data-concept="brief-interiors" aria-controls="brief-interiors" aria-haspopup="dialog" aria-label="View concept for interior design consultations">View concept</button>
+ </article>
+<article class="example">
+  <div class="creative"><span class="photo shoe" role="img" aria-label="Bright orange running shoe suspended against a blue studio background."></span><span class="adline">Give your alarm<br>a reason to ring.</span></div>
+  <div class="caption"><p>Meta Ads · Email</p><h3>Running shoe launch</h3></div>
+  <button class="case-trigger text-link" type="button" data-concept="brief-shoe" aria-controls="brief-shoe" aria-haspopup="dialog" aria-label="View concept for running shoe launch">View concept</button>
+ </article></div>
+ </div>
+</section>
+<section id="services" class="section soft" aria-labelledby="service-title">
+ <div class="shell two-col">
+  <div class="section-intro">
+   <p class="eyebrow">Services</p>
+   <h2 id="service-title">What I can <em>do for you.</em></h2>
+   <p>Need a single video for a product launch? Or a campaign with a landing page and email follow-up? Choose the work you need and I’ll put together a quote.</p>
+   <button type="button" class="button primary" data-enquire="Project quote"><svg aria-hidden="true" class="icon icon-mail" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg> Request a quote</button>
+  </div>
+  <div class="catalogue"><details id="ads" name="service" class="service" open>
+ <summary><span class="glyph"><svg aria-hidden="true" class="icon icon-megaphone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg></span><span>Paid advertising</span><span class="opener" aria-hidden="true"></span></summary>
+ <div class="service-body"><p>I plan and run campaigns around a specific action, such as a call, a WhatsApp enquiry or a purchase.</p><ul><li>Meta ads for Facebook and Instagram, including lead forms, click-to-WhatsApp campaigns and retargeting.</li><li>Google Search, Display and YouTube ads, plus LinkedIn and X campaigns for relevant audiences.</li><li>ChatGPT Ads setup and measurement for eligible advertiser accounts and markets. I test messages and compare cost per qualified enquiry.</li></ul>
+ 
+ <button type="button" class="text-link" data-enquire="Paid advertising">Discuss this service</button></div></details>
+<details id="video" name="service" class="service">
+ <summary><span class="glyph"><svg aria-hidden="true" class="icon icon-clapperboard" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></svg></span><span>AI video ads &amp; creative</span><span class="opener" aria-hidden="true"></span></summary>
+ <div class="service-body"><p>I turn product photos and a short brief into video ads for Instagram, Facebook and YouTube.</p><ul><li>Scripts, storyboards, shot lists and direction for lighting, framing and sound.</li><li>AI-assisted images, product videos and edits using tools such as InVideo, CapCut, Midjourney, DALL·E and Leonardo.</li><li>Canva and Photoshop graphics, captions and alternate openings for Reels, Shorts and paid ads.</li></ul>
+ 
+ <button type="button" class="text-link" data-enquire="AI video ads &amp; creative">Discuss this service</button></div></details>
+<details id="web" name="service" class="service">
+ <summary><span class="glyph"><svg aria-hidden="true" class="icon icon-panelstopleft" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><span>React &amp; WordPress websites</span><span class="opener" aria-hidden="true"></span></summary>
+ <div class="service-body"><p>I build mobile-friendly websites and front-end applications around the task a visitor wants to complete.</p><ul><li>React.js interfaces, product catalogues, search and carts with Redux, API integration and Firebase support.</li><li>WordPress business sites and campaign pages, including forms, analytics and website chatbots.</li><li>Landing page copy, Unbounce designs, split tests, performance checks and deployment.</li></ul>
+ <div class="demos"><strong>Website demos</strong><a href="https://shoppyglobe-rl.web.app/" target="_blank" rel="noopener noreferrer">Online store</a><a href="https://online-library-rl.web.app/" target="_blank" rel="noopener noreferrer">Searchable catalogue</a></div>
+ <button type="button" class="text-link" data-enquire="React &amp; WordPress websites">Discuss this service</button></div></details>
+<details id="automation" name="service" class="service">
+ <summary><span class="glyph"><svg aria-hidden="true" class="icon icon-messagessquare" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg></span><span>AI automation &amp; chatbots</span><span class="opener" aria-hidden="true"></span></summary>
+ <div class="service-body"><p>I build chatbots that answer routine questions and connect interested customers with your team.</p><ul><li>Website chatbots grounded in your FAQs, with contact capture and a clear human handover.</li><li>Opt-in chat marketing with ManyChat for Instagram, Facebook Messenger and WhatsApp.</li><li>Lead alerts, reminders, CRM updates and AI-assisted replies for your team to review.</li></ul>
+ 
+ <button type="button" class="text-link" data-enquire="AI automation &amp; chatbots">Discuss this service</button></div></details>
+<details id="email" name="service" class="service">
+ <summary><span class="glyph"><svg aria-hidden="true" class="icon icon-mailopen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/></svg></span><span>Email marketing &amp; follow-up</span><span class="opener" aria-hidden="true"></span></summary>
+ <div class="service-body"><p>I write useful follow-ups for new subscribers, first-time buyers and returning customers.</p><ul><li>Lead magnets, sign-up forms, welcome emails and follow-up sequences based on customer interest.</li><li>Newsletters, re-engagement campaigns, subject line tests and click tracking.</li><li>Order reminders, post-purchase care guides and opt-in email campaigns for repeat purchases.</li></ul>
+ 
+ <button type="button" class="text-link" data-enquire="Email marketing &amp; follow-up">Discuss this service</button></div></details>
+<details id="search" name="service" class="service">
+ <summary><span class="glyph"><svg aria-hidden="true" class="icon icon-search" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></span><span>SEO, local search &amp; analytics</span><span class="opener" aria-hidden="true"></span></summary>
+ <div class="service-body"><p>I help customers find you and track which searches lead to calls, bookings or sales.</p><ul><li>Semrush competitor research, keyword mapping, page structure, backlinks and content for AI search.</li><li>Google Business Profile setup, local listings and a process for requesting honest customer reviews.</li><li>Google Analytics 4 events, Meta Pixel and Conversions API planning, campaign tracking and performance reports.</li></ul>
+ 
+ <button type="button" class="text-link" data-enquire="SEO, local search &amp; analytics">Discuss this service</button></div></details>
+<details id="social" name="service" class="service">
+ <summary><span class="glyph"><svg aria-hidden="true" class="icon icon-usersround" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span><span>Social media &amp; content</span><span class="opener" aria-hidden="true"></span></summary>
+ <div class="service-body"><p>I plan and publish content around the questions your audience already asks.</p><ul><li>Profiles, organic posts, scheduling and insights for Instagram, Facebook, LinkedIn, X and Pinterest.</li><li>YouTube channel strategy, Shorts, podcast scripts, audio promotion and show notes.</li><li>Community plans for Facebook Groups, Discord and Skool, with AI-assisted content calendars and social listening.</li></ul>
+ 
+ <button type="button" class="text-link" data-enquire="Social media &amp; content">Discuss this service</button></div></details>
+<details id="strategy" name="service" class="service">
+ <summary><span class="glyph"><svg aria-hidden="true" class="icon icon-target" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>Brand strategy &amp; market research</span><span class="opener" aria-hidden="true"></span></summary>
+ <div class="service-body"><p>I work with you to define who is most likely to buy, what matters to them and how to explain your offer.</p><ul><li>Customer research, buyer profiles, competitor comparisons and buying motivations.</li><li>Brand identity, voice, business email setup, copywriting and a consistent message across channels.</li><li>A 90-day marketing plan, from the first ad to the follow-up, with custom ChatGPT prompts and review checkpoints.</li></ul>
+ 
+ <button type="button" class="text-link" data-enquire="Brand strategy &amp; market research">Discuss this service</button></div></details></div>
+ </div>
+</section>
+<section id="process" class="section process" aria-labelledby="process-title">
+ <div class="shell">
+   <div class="campaign-intro">
+    <div>
+     <p class="eyebrow">The process</p>
+     <h2 id="process-title">Working <em>together.</em></h2>
+    </div>
+    <p>I run an independent digital marketing business in Salem. You work directly with me on the plan, creative and reporting, in Tamil or English.</p>
+   </div>
+   <div class="steps">
+    <article><svg aria-hidden="true" class="icon icon-target" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><h3>Choose a goal</h3><p>Tell me about your customers and budget. We’ll pick one action to track, such as a WhatsApp enquiry, an order or a booked visit.</p></article>
+    <article><svg aria-hidden="true" class="icon icon-panelstopleft" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><h3>Build the campaign</h3><p>I’ll prepare the ads and the page or chat people reach next. You review the creative and approve the budget before launch.</p></article>
+    <article><svg aria-hidden="true" class="icon icon-chartnoaxescombined" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg><h3>Review the results</h3><p>I’ll show you what people clicked, what they did next and how much each enquiry or order cost. We’ll use that to choose the next test.</p></article>
+   </div>
+ </div>
+</section>
+<section class="contact" id="contact">
+ <div class="shell">
+   <div class="contact-grid">
+    <div>
+     <p class="eyebrow">Contact</p>
+     <h2>Let’s <em>talk.</em></h2>
+     <p>Tell me about your business, the customers you want to reach and the budget you have in mind. I’ll suggest a starting point.</p>
+     <button type="button" class="button light" data-enquire=""><svg aria-hidden="true" class="icon icon-messagecircle" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Start a conversation</button>
+    </div>
+    <div class="direct">
+     <div><a href="mailto:business.rajithlingam.va@gmail.com"><svg aria-hidden="true" class="icon icon-mail" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>business.rajithlingam.va<wbr>@gmail.com</span></a><button type="button" class="copy icon-button" id="copy-email" data-copy="business.rajithlingam.va@gmail.com" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true" class="icon icon-copy" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" class="icon icon-check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+     <div><a href="tel:+919025194186"><svg aria-hidden="true" class="icon icon-phone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>+91 90251 94186</a><button type="button" class="copy icon-button" data-copy="+919025194186" aria-label="Copy phone number" title="Copy phone number"><svg aria-hidden="true" class="icon icon-copy" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" class="icon icon-check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+     <div class="social-text"><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/rajithlingam/"><svg aria-hidden="true" class="icon icon-linkedin" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M20.45 2A1.55 1.55 0 0 1 22 3.55v16.9A1.55 1.55 0 0 1 20.45 22H3.55A1.55 1.55 0 0 1 2 20.45V3.55A1.55 1.55 0 0 1 3.55 2zM8.1 19V9.5H5V19zM6.55 8.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6M19 19v-5.2c0-2.65-.55-4.55-3.5-4.55a3.05 3.05 0 0 0-2.82 1.55h-.04V9.5h-2.96V19h3.08v-4.7c0-1.26.23-2.47 1.8-2.47 1.54 0 1.56 1.45 1.56 2.54V19z"/></svg>LinkedIn</a><span><svg aria-hidden="true" class="icon icon-mappin" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Salem, India</span></div>
+    </div>
+   </div>
+   <footer id="footer"><a class="logo" href="#home" aria-label="Rajithlingam Anbumani, home"><span>RL</span><b>.</b></a><small>© 2026 Rajithlingam Anbumani</small><a href="#home">Back to top</a></footer>
+ </div>
+</section>
+</main>
+<dialog class="case-dialog" id="brief-coffee" aria-labelledby="title-coffee">
+ <div class="case-layout">
+  <button type="button" class="case-close icon-button" aria-label="Close campaign"><svg aria-hidden="true" class="icon icon-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <div class="case-photo"><span class="photo coffee" role="img" aria-label="Brass tumbler of frothy South Indian coffee beside a bag of beans."></span></div>
+  <div class="case-info">
+   <p class="eyebrow">Campaign concept</p>
+   <h2 id="title-coffee">Filter coffee subscriptions</h2>
+   <p class="channel">Instagram Reels · WhatsApp</p>
+   <blockquote>“Down to your last scoop? Get your next bag before the tin runs dry.”</blockquote>
+   <h3>The creative</h3><p>Open a 15-second Reel on an empty coffee tin. Cut to a fresh bag arriving, then a close-up of the first pour.</p>
+   <h3>After the click</h3><p>A WhatsApp button opens a choice of grind and delivery frequency. Customers can order once or opt in to a monthly reminder.</p>
+   <h3>What to measure</h3><p>Track new subscriptions, cost per first order and how many customers order a second bag.</p>
+   <button type="button" class="button primary" data-enquire="Repeat orders"><svg aria-hidden="true" class="icon icon-messagecircle" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Discuss a similar campaign</button>
+  </div>
+ </div>
+</dialog>
+<dialog class="case-dialog" id="brief-interiors" aria-labelledby="title-interiors">
+ <div class="case-layout">
+  <button type="button" class="case-close icon-button" aria-label="Close campaign"><svg aria-hidden="true" class="icon icon-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <div class="case-photo"><span class="photo interiors" role="img" aria-label="Sunlit living room with a cream sofa, wood furniture and a leafy tree."></span></div>
+  <div class="case-info">
+   <p class="eyebrow">Campaign concept</p>
+   <h2 id="title-interiors">Interior design consultations</h2>
+   <p class="channel">Google Search · Landing page</p>
+   <blockquote>“Redesigning your living room in Salem? Bring a photo and your wish list to a design consultation.”</blockquote>
+   <h3>The creative</h3><p>Show a local search ad for living room design. Match the ad to a page of completed rooms, materials and the designer’s process.</p>
+   <h3>After the click</h3><p>Invite homeowners to choose a convenient call time and share their room size and budget. Send a confirmation with a short checklist.</p>
+   <h3>What to measure</h3><p>Compare the cost per booked consultation with the cost per appointment that actually goes ahead.</p>
+   <button type="button" class="button primary" data-enquire="Local bookings"><svg aria-hidden="true" class="icon icon-messagecircle" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Discuss a similar campaign</button>
+  </div>
+ </div>
+</dialog>
+<dialog class="case-dialog" id="brief-shoe" aria-labelledby="title-shoe">
+ <div class="case-layout">
+  <button type="button" class="case-close icon-button" aria-label="Close campaign"><svg aria-hidden="true" class="icon icon-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <div class="case-photo"><span class="photo shoe" role="img" aria-label="Bright orange running shoe suspended against a blue studio background."></span></div>
+  <div class="case-info">
+   <p class="eyebrow">Campaign concept</p>
+   <h2 id="title-shoe">Running shoe launch</h2>
+   <p class="channel">Meta Ads · Email</p>
+   <blockquote>“Meet your new morning running partner. Pick your size and plan your first kilometre.”</blockquote>
+   <h3>The creative</h3><p>Test two short videos for the same shoe. One opens on a runner tying their laces at sunrise, the other on the orange shoe in motion.</p>
+   <h3>After the click</h3><p>Send shoppers to a mobile product page with a size guide and a clear checkout. Offer an email alert if their size is out of stock.</p>
+   <h3>What to measure</h3><p>Compare purchases and cost per order for each video. Check where shoppers leave between size selection and checkout.</p>
+   <button type="button" class="button primary" data-enquire="Product launch"><svg aria-hidden="true" class="icon icon-messagecircle" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Discuss a similar campaign</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="enquiry" aria-labelledby="enquiry-title">
+ <div class="dialog-content">
+  <button type="button" class="close icon-button" aria-label="Close contact form"><svg aria-hidden="true" class="icon icon-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <p class="eyebrow">Get in touch</p><h2 id="enquiry-title">Let’s <em>talk.</em></h2>
+  <form id="brief">
+   <label for="interest">What do you need help with?</label>
+   <div class="select"><select id="interest" name="interest"><option>General enquiry</option><option>Project quote</option><optgroup label="Campaign goals"><option>Repeat orders</option><option>Local bookings</option><option>Product launch</option></optgroup><optgroup label="Services"><option>Paid advertising</option><option>AI video ads &amp; creative</option><option>React &amp; WordPress websites</option><option>AI automation &amp; chatbots</option><option>Email marketing &amp; follow-up</option><option>SEO, local search &amp; analytics</option><option>Social media &amp; content</option><option>Brand strategy &amp; market research</option></optgroup></select><svg aria-hidden="true" class="icon icon-chevrondown" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+   <label for="message">Your message</label>
+   <textarea id="message" name="message" rows="4" maxlength="900" placeholder="Tell me about your business, your goal and when you’d like to start…" required></textarea>
+   <p class="hint" id="send-hint">Your message opens as a draft. Review it and press <strong>Send</strong> in your email app.</p>
+   <div class="form-buttons"><button class="button primary" type="submit" aria-describedby="send-hint"><svg aria-hidden="true" class="icon icon-mail" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg> Open email app</button><button type="button" class="button outline copy-brief"><svg aria-hidden="true" class="icon icon-copy" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy draft</button></div>
+   <p class="result" role="status"></p>
+   <textarea class="fallback" aria-label="Email draft for manual copying" rows="5" readonly hidden></textarea>
+  </form>
+  <div class="other-contact"><a href="mailto:business.rajithlingam.va@gmail.com"><span>business.rajithlingam.va<wbr>@gmail.com</span></a><a href="tel:+919025194186">+91 90251 94186</a></div>
+ </div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
 </html>
