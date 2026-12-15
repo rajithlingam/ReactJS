@@ -1,14 +1,35 @@
-
 {
   "hosting": {
     "public": "src",
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/*.pdf",
+      "input.css",
+      "output.css",
+      "utils/**",
+      "assets/pdfs/**",
+      "assets/tech_Img/**",
+      "assets/MERN-RL.png",
+      "assets/NSDC_PCG-FSD.png",
+      "assets/NSDC_REACT.png",
+      "assets/PCG-FSD.png",
+      "assets/RL-MERN.png",
+      "assets/envelope-at.svg",
+      "assets/github.svg",
+      "assets/internshala_react.png",
+      "assets/linkedin.svg",
+      "assets/namaste_react.png",
+      "assets/rl.jpg",
+      "assets/siva-sakthi_pandya-*.png",
+      "assets/telephone-plus.svg"
     ],
     "rewrites": [
-      { "source": "**", "destination": "/index.html" }
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
     ]
   }
 }
