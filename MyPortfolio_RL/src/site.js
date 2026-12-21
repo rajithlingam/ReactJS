@@ -16,7 +16,6 @@ const to = $('#copy-email').dataset.copy;
 function applyTheme(dark) {
   root.dataset.theme = dark ? 'dark' : 'light';
   theme.setAttribute('aria-label',dark ? 'Switch to light mode' : 'Switch to dark mode');
-  $('meta[name="theme-color"]').content = dark ? '#0b172b' : '#f7faff';
 }
 const deviceTheme=window.matchMedia('(prefers-color-scheme: dark)');
 let manualTheme=false;
@@ -48,7 +47,7 @@ document.addEventListener('focusin',ev => {
   if (!$('#header').contains(ev.target)) showNav(false);
 });
 const sections = $$('#nav a').map(link => [link,document.getElementById(link.hash.slice(1))]);
-let queued = false;
+let queued = false, currentSection;
 function updateLocation() {
   queued = false;
   const cut = Math.max(128,window.innerHeight*.26);
@@ -57,10 +56,10 @@ function updateLocation() {
     if (section.getBoundingClientRect().top <= cut) active = link;
   }
   if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections.at(-1)[0];
-  for (const [link] of sections) {
-    if(link===active) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  }
+  if(currentSection===active)return;
+  (currentSection||sections[0][0]).removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  currentSection=active;
 }
 function queueLocation() {
   if(!queued) {queued = true;requestAnimationFrame(updateLocation);}
@@ -154,11 +153,31 @@ $$('[data-enquire]').forEach(btn=>btn.addEventListener('click',()=>{
 $('.close').addEventListener('click',()=>enquiry.close());
 enquiry.addEventListener('click',ev=>{if(ev.target===enquiry)enquiry.close();});
 form.addEventListener('input',resetStatus);
+const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const padded=value=>String(value).padStart(2,'0');
+function localTime(now=new Date()){
+  const day=weekdays[now.getDay()];
+  const date=padded(now.getDate())+'/'+padded(now.getMonth()+1)+'/'+now.getFullYear();
+  const hours=now.getHours();
+  const time=padded(hours%12||12)+':'+padded(now.getMinutes())+':'+padded(now.getSeconds())+(hours<12?' am':' pm');
+  const minutes=-now.getTimezoneOffset(), offset=Math.abs(minutes);
+  const zone='UTC'+(minutes<0?'-':'+')+padded(Math.floor(offset/60))+':'+padded(offset%60);
+  return {day,date,time,zone};
+}
+function stampedBody(text){
+  const {day,date,time,zone}=localTime();
+  return 'Hi Rajithlingam,\n\n'+text+'\n\nDrafted on '+day+', '+date+' at '+time+' ('+zone+')';
+}
+// Stamp at handoff to the mail app, even if the page has been open overnight.
+for(const link of $$('a[href^="mailto:"]')){
+  const prepare=()=>{link.href='mailto:'+to+'?body='+encodeURIComponent(stampedBody(''))};
+  for(const event of ['click','auxclick','contextmenu','focus'])link.addEventListener(event,prepare);
+}
 function draft() {
   const text=message.value.trim();
   message.setCustomValidity(text ? '' : 'Please add a short message.');
   if(!form.reportValidity())return;
-  return { subject:interest.value+' | Marketing enquiry',body:'Hi Rajithlingam,\n\n'+text };
+  return { subject:interest.value+' | Marketing enquiry',body:stampedBody(text) };
 }
 form.addEventListener('submit',ev=>{
   ev.preventDefault();

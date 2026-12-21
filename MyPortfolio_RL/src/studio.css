@@ -1,0 +1,188 @@
+/* Keep the artwork legible and all activation surfaces in place. */
+.sound[hidden],.listen[hidden],.scene-hint[hidden] {display:none}
+.tools .sound {color:var(--body);margin-right:calc(-.5 * clamp(.55rem,1.2vw,1.25rem))}
+.sound:is(:hover,[aria-pressed=true]) {color:var(--link)}
+.dialog-sound {position:absolute;z-index:2;top:1rem;right:calc(1rem + 48px);color:var(--body);background:var(--paper)}
+.dialog-content .eyebrow {padding-right:88px}
+@media(max-width:740px) {
+ .case-dialog .dialog-sound {top:.75rem;right:calc(.75rem + 48px);box-shadow:0 2px 12px #0002}
+}
+.sound[aria-pressed=true] .silent,.sound[aria-pressed=false] .hearing {display:none}
+.sound[aria-pressed=true] .hearing path {transform-origin:12px 12px;animation:signal 1.75s ease-in-out infinite}
+.sound[aria-pressed=true] .hearing path+path {animation-delay:.32s}
+@keyframes signal {0%,100%{opacity:1}55%{opacity:.42;transform:scale(.91)}}
+.scene-hint,.listen {display:inline-flex;align-items:center}
+.scene-hint {margin-top:.8rem;gap:.82rem;font-size:.9rem;font-weight:550;color:var(--body)}
+.listen {gap:.46rem;color:var(--link);min-height:35px;line-height:1.35;position:relative;white-space:nowrap}
+.listen:before {display:block;content:'';height:1rem;width:1px;margin-right:.28rem;background:var(--border)}
+.listen:hover span {text-decoration:underline;text-underline-offset:.25rem}
+.listen svg {overflow:visible}
+.mix-level {width:clamp(68px,7vw,100px);height:32px;margin:0;accent-color:var(--link);cursor:pointer}
+.scene-hint {max-width:100%;flex-wrap:wrap;row-gap:0}
+/* Align the heading and campaign copy on the same baseline as in 2D.
+   The sound controls have their own row, including when the slider opens. */
+@media(min-width:741px) {
+ #campaigns .campaign-intro {
+   display:grid;grid-template-columns:minmax(0,1fr) min(44%,455px);
+   row-gap:0;margin-bottom:clamp(1.25rem,2vw,2.25rem)
+ }
+ #campaigns .campaign-copy {display:contents}
+ #campaigns .campaign-copy>p {grid-column:2;grid-row:1;margin-bottom:.32rem}
+ #campaigns .scene-hint {grid-column:2;grid-row:2;margin-top:.48rem}
+}
+@media(min-width:741px) and (max-width:1000px) {
+ #campaigns .campaign-intro {grid-template-columns:minmax(0,1fr) 46%}
+ #campaigns .campaign-copy>p {margin-bottom:0}
+}
+@media(max-width:420px) {
+ .scene-hint {column-gap:.57rem;font-size:.85rem}
+ .listen {gap:.32rem}
+ .listen:before {margin-right:.08rem}
+}
+@media(max-width:350px) {
+ .scene-hint:has(.listen[aria-pressed="true"])>span,
+ .scene-hint .listen[aria-pressed="true"]:before {display:none}
+ .mix-level {width:110px}
+}
+.listen path {transform-origin:10px 10px;transition:transform .38s}
+.listen[aria-pressed=false] path {transform:scaleY(.58)}
+.listen[aria-pressed=false]:hover path {transform:scaleY(1)}
+.listen[aria-pressed=true] path {animation:meter .78s ease-in-out alternate infinite}
+.listen path:nth-child(2n){animation-delay:-.48s;animation-duration:.59s}
+.listen path:nth-child(3n){animation-delay:-.22s;animation-duration:.47s}
+@keyframes meter {0% {transform:scaleY(.33)}100%{transform:scaleY(1.06)}}
+.touch-tip {display:none}
+@media(hover:none),(pointer:coarse){
+ .touch-tip {display:inline}
+ .hover-tip {display:none}
+ .listen {min-height:44px}
+}
+.photo {overflow:hidden}
+.photo .cinema {
+ position:absolute;display:block;pointer-events:none;top:50%;left:var(--strip-start);
+ width:100.44532%;height:auto;max-width:none;transform:translateY(-50%);
+ opacity:0;transition:opacity .23s ease;
+}
+.photo.playing .cinema {opacity:1;transition-duration:.17s}
+.example:is(:hover,:focus-within) .photo {transform:none}
+.example .creative:before {background:radial-gradient(ellipse 53% 60% at var(--sx,50%) var(--sy,10%),#fff2,transparent)}
+.example .creative:after {pointer-events:none}
+.service-shape {touch-action:pan-y;user-select:none}
+[data-motion=on] .service-shape {cursor:crosshair}
+@media(min-width:741px) {
+ .case-photo .photo .cinema {left:var(--strip-full);width:33.37091%}
+}
+@media(max-width:1180px) {
+ .tools .sound,.tools .motion-toggle {margin-right:-.42rem}
+ .tools {gap:.65rem}
+ .navbar {gap:.75rem}
+}
+@media(max-width:1000px) {
+ .tools .sound,.tools .motion-toggle {margin-right:0}
+ .tools {gap:.16rem}
+ .tools .quote {margin-left:.4rem}
+ .tools .icon-button {width:38px}
+}
+@media(min-width:851px) and (max-width:925px) {
+ nav {gap:.78rem}
+ .tools .quote {padding-inline:.72rem}
+}
+@media(max-width:850px) {
+ .tools {gap:.28rem}
+ .tools .icon-button {width:40px}
+}
+@media(max-width:740px) {
+ .scene-hint {margin-top:.48rem}
+ .case-photo {aspect-ratio:1.48}
+ .case-photo .photo.interiors {background-position:var(--position) 32%}
+ .case-photo .interiors .cinema {top:32%;transform:translateY(-32%)}
+}
+@media(max-width:565px) {
+ .creative {aspect-ratio:4/4.86}
+ .tools .icon-button {width:37px}
+ .tools {gap:.08rem}
+ .tools .quote {margin-left:.28rem}
+}
+@media(max-width:405px) {
+ .tools .icon-button {width:35px}
+ .tools {gap:.03rem}
+ .tools .quote {padding-inline:.65rem}
+}
+@media(max-width:365px) {
+ .tools .icon-button {width:32px}
+ .tools .quote {margin-left:.12rem;padding-inline:.45rem}
+ .navbar {gap:.3rem}
+}
+@media(max-width:345px) {
+ .navbar {width:calc(100% - 14px);gap:0}
+ .navbar .logo {padding-right:0}
+ .tools .icon-button {width:clamp(26px,calc(25vw - 48px),32px)}
+ .tools .quote {padding-inline:.3rem;margin-left:0}
+}
+@media print {.cinema,.scene-hint {display:none!important}}
+
+/* Hand-timed SVG gestures. Each motion starts again on activation, including
+   keyboard focus. The site-wide pause control also freezes these effects. */
+.responsive-icon {overflow:visible;pointer-events:none;transform-origin:12px 12px}
+.responsive-icon.respond {animation:rebound .71s cubic-bezier(.23,.76,.33,1)}
+@keyframes rebound {
+ 0% {transform:scale(1)}12% {transform:scale(.87)}
+ 38% {transform:translateY(-1px) scale(1.23)}65% {transform:scale(.984)}
+ 85% {transform:scale(1.05)}100% {transform:scale(1)}
+}
+.respond .fleck {animation:scatter .62s .095s cubic-bezier(.1,.69,.36,1)}
+.respond .fleck:nth-child(even){animation-delay:.16s;animation-duration:.69s}
+@keyframes scatter {0% {opacity:0}18% {opacity:.93}100% {opacity:0;transform:translate(var(--fx),var(--fy))}}
+.respond .pin {transform-origin:12px 22px;animation:locate .95s ease-in-out}
+@keyframes locate {0%,100%{transform:none}13%{transform:scale(1.12,.82)}
+ 36%{transform:translateY(-6px) scale(.92,1.09)}56%{transform:scale(1.13,.83)}
+ 73%{transform:translateY(-2px)}88%{transform:scale(1.05,.96)}}
+.respond .echo {transform-origin:12px 23px;animation:echo .52s .46s ease-out}
+@keyframes echo {0%{opacity:1;transform:scale(.32)}100%{opacity:0;transform:scale(1.55)}}
+.respond .horn {transform-origin:8px 15px;animation:blast .83s ease-out}
+@keyframes blast {0%,100%{transform:none}21%,57%{transform:translate(-1px,1px) rotate(-14deg)}39%,77%{transform:rotate(6deg)}}
+.respond :is(.voice,.call-wave) {animation:voice .42s .12s ease-out 2}
+.respond .v2 {animation-delay:.21s}
+@keyframes voice {0%{opacity:0;transform:translateX(-2px)}28%,60%{opacity:1}100%{opacity:0;transform:translateX(1.65px)}}
+.respond .hinge {transform-origin:3px 11px;animation:take .94s cubic-bezier(.24,.61,.37,1)}
+@keyframes take {0%,100%{transform:none}19%{transform:rotate(-20deg)}36%,47%{transform:rotate(16deg)}
+ 62%{transform:rotate(-9deg)}78%{transform:rotate(5deg)}}
+.respond .snap {animation:flash .38s .3s ease}
+.respond .spark-triangle {animation:flash .65s .32s ease}
+@keyframes flash {0%,100%{opacity:0}22%,71%{opacity:1}}
+.respond .pane-h {animation:slide-pane .89s ease-out}
+.respond .pane-v {animation:slide-column .85s ease-out}
+@keyframes slide-pane {0%,100%{transform:none}35%{transform:translateY(-2.4px)}}
+@keyframes slide-column {0%,100%{transform:none}35%{transform:translateX(-2.2px)}}
+.respond .page-lines,.respond .found,.respond .hit,.respond .trend {stroke-dasharray:30;stroke-dashoffset:30;animation:draw .76s .15s both}
+@keyframes draw {0%{stroke-dashoffset:30;opacity:0}56%,86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.respond .trend {animation-name:draw-chart}
+@keyframes draw-chart {0%{stroke-dashoffset:30}90%,100%{stroke-dashoffset:0}}
+.respond .graph {animation:rise .71s ease-out;transform-origin:12px 21px}
+@keyframes rise {0%,100%{transform:none}23%{transform:scaleY(.07)}64%{transform:scaleY(1.36)}}
+.respond .typing {animation:typing .57s ease-out .11s}
+.respond .t1 {animation-delay:.23s}
+.respond .t2 {animation-delay:.35s}
+@keyframes typing {0%,100%{opacity:0;transform:none}30%{opacity:1;transform:translateY(-1.8px)}65%{opacity:1;transform:translateY(1.1px)}}
+.respond .chat-reply {animation:reply .85s ease}
+@keyframes reply {32%{transform:translate(2px,2.2px)}58%{transform:translate(-1px,-1px)}}
+.respond.icon-search {animation:browse 1.02s ease-in-out}
+@keyframes browse {0%,100%{transform:none}25%{transform:translate(-4px,-2px) rotate(-20deg) scale(1.12)}
+ 51%{transform:translate(3px,-2px) rotate(12deg) scale(1.14)}67%,79%{transform:scale(1.26)}}
+.respond .found {animation-duration:.66s;animation-delay:.44s}
+.respond .lid {transform-origin:12px 8px;animation:read .89s ease-in-out}
+.respond.icon-mailopen .lid {transform-origin:12px 10px}
+@keyframes read {0%,100%{transform:none}34%,60%{transform:scaleY(-.87)}}
+.respond .outgoing {animation:deliver .75s .15s ease-out}
+@keyframes deliver {0%{transform:translateY(3px);opacity:0}35%{opacity:1}78%{opacity:.9}100%{transform:translateY(-12px);opacity:0}}
+.respond .dispatch {animation:flash .56s .24s}
+.respond .bull {animation:target .74s ease;transform-origin:12px 12px;fill:currentColor}
+@keyframes target {0%,100%{transform:none}51%{transform:scale(1.85)}76%{transform:scale(.7)}}
+.respond.icon-phone {animation:ringing .93s ease-in-out}
+@keyframes ringing {0%,100%{transform:none}17%,41%,65%{transform:rotate(-14deg) scale(1.2)}29%,53%,77%{transform:rotate(11deg) scale(1.11)}}
+.respond :is(.hello,.swap-left) {animation:wave-up .74s ease-in-out}
+.respond :is(.buddy,.swap-right,.sheets) {animation:wave-up .74s .18s ease-in-out}
+@keyframes wave-up {0%,100%{transform:none}34%{transform:translateY(-4.5px)}65%{transform:translateY(1.5px)}}
+[data-motion=off] .scene-hint>span,[data-motion=off] .listen:before {display:none}
+[data-motion=off] .cinema {opacity:0!important}
+[data-motion=off] .shortcuts a:hover .icon {transform:none}
