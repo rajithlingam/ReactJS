@@ -27,8 +27,38 @@
     ],
     "rewrites": [
       {
+        "regex": "^/work$",
+        "destination": "/work.html"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/work.html",
+        "destination": "/",
+        "type": 302
+      }
+    ],
+    "headers": [
+      {
+        "source": "/work",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow, noarchive, nosnippet, noimageindex"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "private, no-store"
+          }
+        ]
       }
     ]
   }
